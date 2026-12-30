@@ -1368,7 +1368,8 @@ const orders=qTours.flatMap((t,g)=>t.orders.map(([id,notes])=>{
 const label=g=>g<0?'全部團別':qTours[g].label
 const code=g=>g<0?'共 '+qTours.length+' 團':qTours[g].code.slice(1)
 const tag=g=>g<0?'<b>'+label(g)+'</b>':'<span class="tourTag '+(g?'':'primary')+'">'+label(g).replace('團','')+'</span>'
-const heading=(o,show=true)=>'<div class="orderName">'+(show?tag(o.g):'')+'<b>訂單 '+o.id+'</b></div>'
+const orderTitle=o=>'No.202'+o.id+'｜'+rosters[o.id].length+'人'
+const heading=(o,show=true,title=orderTitle(o))=>'<div class="orderName">'+(show?tag(o.g):'')+'<b>'+title+'</b></div>'
 const sales=o=>'<div class="sales">業務　'+o.last.sales+'</div>'
 const filterButton=g=>button('filter',tag(g)+'<span>'+code(g)+'</span>'+icon('down'),'filterBar')
 function row(o,g){
@@ -1385,7 +1386,7 @@ function detail(o){
   const author=continued?'':'<small>'+m.author+'</small>'
   return divider+'<div class="msg'+(continued?' continued':'')+'" role="group" aria-label="'+m.author+'"><div>'+author+'<div class="bubble">'+m.body+'</div></div><time>'+m.time+'</time></div>'
  }).join('')
- return button('roster','<div class="cardTop">'+heading(o)+'<span class="code">'+code(o.g)+'</span></div>'+sales(o)+'<span class="rosterLink">旅客名單 '+rosters[o.id].length+' 人'+icon('next')+'</span>','context')+'<article class="messages" aria-label="歷史留言">'+messages+'</article>'
+ return button('roster','<div class="cardTop">'+heading(o,true,'訂單 '+o.id)+'<span class="code">'+code(o.g)+'</span></div>'+sales(o)+'<span class="rosterLink">旅客名單 '+rosters[o.id].length+' 人'+icon('next')+'</span>','context')+'<article class="messages" aria-label="歷史留言">'+messages+'</article>'
 }
 function render(){
  if(sheet.open)sheet.close()
@@ -1472,7 +1473,7 @@ function openRoster(o){
   const id=o.id+'-'+i
   return {id,i,name,latin,sex,dob,age,order:o.id,state:getState(id)}
  })
- const title='No.202'+o.id+'｜'+current.length+'人'
+ const title=orderTitle(o)
  sheet.innerHTML='<div class="sheetTitle">'+closeBtn('close')+'<h2 id="sheetTitle">'+title+'</h2></div><div class="roster">'+current.map(p=>button('person/'+p.i,identity(p),'person')).join('')+'</div>'
  sheet.showModal()
 }
