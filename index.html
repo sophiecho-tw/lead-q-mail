@@ -1226,7 +1226,6 @@ article{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-
 .cardTop{gap:6px;flex-wrap:wrap}
 .cardTop svg{width:17px;height:17px;color:var(--text-secondary)}
 .orderName{gap:8px;font-size:16px}
-.tourTag{background:#edf5fd;color:#205c92;font-size:14px;font-weight:500;padding:0 8px;line-height:26px;border-radius:6px;white-space:nowrap}
 .tourTag.primary{background:var(--brand-tint-10);color:var(--brand-pressed)}
 .cardTop time,.code{margin-left:auto}
 .sales{margin-top:6px;font-size:14px;color:var(--text-secondary)}
@@ -1281,9 +1280,10 @@ dialog.profile{--inset:20px;max-height:96dvh;padding:0}
 .profileFoot .wide{width:100%;border-radius:8px;min-height:40px;font-size:16px}
 @media(max-width:360px){dialog.profile{--inset:12px}.profile .identity{font-size:16px}.profile .identity,.profile .identity>span,.profile .marks{gap:4px}}
 dialog:has(.roster){padding-bottom:env(safe-area-inset-bottom)}
-.context{display:flex;align-items:center;gap:8px;padding:12px;background:var(--paper)}
-.context .tourTag,.context button{font-size:16px;line-height:24px;font-weight:700;white-space:nowrap;border-radius:8px;padding:4px 8px}
-.context .tourTag:not(.primary){background:#d6f1ff;color:#3ea5d9}
+.context{display:flex;align-items:center;gap:8px;padding:12px;background:var(--paper);position:relative}
+.context:after{content:"";position:absolute;inset:auto 0 0;border-bottom:var(--line);pointer-events:none}
+.tourTag,.context button{font-size:16px;line-height:24px;font-weight:700;white-space:nowrap;border-radius:8px;padding:4px 8px}
+.tourTag:not(.primary){background:#d6f1ff;color:#3ea5d9}
 .context button{position:relative;width:auto;min-height:32px;gap:4px}
 .context button:after{content:'';position:absolute;inset:-6px 0}
 .context .orderLink{border-radius:5px;padding:4px;color:#222}
@@ -1380,7 +1380,7 @@ const orders=qTours.flatMap((t,g)=>t.orders.map(([id,notes])=>{
 })).sort((a,b)=>b.stamp.localeCompare(a.stamp))
 const label=g=>g<0?'全部團別':qTours[g].label
 const code=g=>g<0?'共 '+qTours.length+' 團':qTours[g].code.slice(1)
-const tag=g=>g<0?'<b>'+label(g)+'</b>':'<span class="tourTag '+(g?'':'primary')+'">'+label(g).replace('團','')+'</span>'
+const tag=g=>g<0?'<b>'+label(g)+'</b>':'<span class="tourTag '+(g?'':'primary')+'">'+(g?'子 '+g:'主')+'</span>'
 const orderNumber=o=>'No.202'+o.id
 const orderTitle=o=>orderNumber(o)+'｜'+rosters[o.id].length+'人'
 const heading=(o,show=true,title=orderTitle(o))=>'<div class="orderName">'+(show?tag(o.g):'')+'<b>'+title+'</b></div>'
@@ -1401,11 +1401,10 @@ function detail(o){
   const author=continued?'':'<small>'+m.author+'</small>'
   return divider+'<div class="msg'+(continued?' continued':'')+'" role="group" aria-label="'+m.author+'"><div>'+author+'<div class="bubble">'+m.body+'</div></div><time>'+m.time+'</time></div>'
  }).join('')
- const badge='<span class="tourTag'+(o.g?'':' primary')+'">'+(o.g?'子 '+o.g:'主')+'</span>'
  const orderButton=button('orderDetails','<span>No.</span><span>'+orderNumber(o).slice(3)+'</span>'+pic('Info'),'orderLink','查看訂單詳情 '+orderNumber(o))
  const count=rosters[o.id].length+'人'
  const peopleButton=button('roster',pic('DocumentUser')+count,'rosterLink','旅客名單 '+count)
- return '<div class="context">'+badge+orderButton+peopleButton+'</div>'+'<article class="messages" aria-label="歷史留言">'+messages+'</article>'
+ return '<div class="context">'+tag(o.g)+orderButton+peopleButton+'</div>'+'<article class="messages" aria-label="歷史留言">'+messages+'</article>'
 }
 function render(){
  if(sheet.open)sheet.close()
