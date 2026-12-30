@@ -1218,7 +1218,7 @@ article{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-
 .filterBar{border-radius:0;justify-content:flex-start;width:100%;border-bottom:var(--line);gap:8px;font-size:16px;padding:0 16px;min-height:50px;font-weight:400}
 .filterBar svg{width:20px}.filterBar :last-child{margin-left:auto}
 .filterBar span:not(.tourTag),.code,time{font-size:13px;color:var(--text-secondary)}
-.threadRow,.context{display:block;text-align:left;width:100%;border-radius:0;border-bottom:var(--line);padding:14px 16px;font-weight:400}
+.threadRow{display:block;text-align:left;width:100%;border-radius:0;border-bottom:var(--line);padding:14px 16px;font-weight:400}
 .threadRow:focus-visible{outline-offset:-3px}
 .threadRow:hover,.filterBar:hover{background:#fafafa}
 .threadRow:active,.filterBar:active{background:var(--surface-muted)}
@@ -1252,13 +1252,8 @@ dialog::backdrop{background:var(--overlay-scrim)}
 .choices button[aria-pressed=true]{background:var(--brand-tint-10);color:var(--text-brand)}
 .choices svg{margin-left:auto;color:var(--icon-brand);width:20px}
 .choices p{padding:20px}
-@media(max-width:365px){.threadRow,.context,.messages{padding:12px}.orderName{font-size:15px;gap:6px}.code{font-size:12px}}
+@media(max-width:365px){.threadRow,.messages{padding:12px}.orderName{font-size:15px;gap:6px}.code{font-size:12px}}
 .messages{padding-bottom:calc(var(--s) + env(safe-area-inset-bottom))}
-.context{position:relative;white-space:normal}
-.context:hover,.context:active{background:var(--surface-subtle)}
-.context .sales{padding-right:115px}
-.rosterLink{position:absolute;bottom:14px;right:16px;display:flex;align-items:center;gap:3px;font-size:14px;color:#205c92;font-weight:500}
-.rosterLink svg{width:16px;height:16px}
 .roster{overflow:auto;overscroll-behavior:contain}
 .person,.profile{font-size:16px;line-height:24px;font-weight:400;text-align:left}
 .person{display:block;width:100%;padding:16px;border-radius:0}
@@ -1286,6 +1281,26 @@ dialog.profile{--inset:20px;max-height:96dvh;padding:0}
 .profileFoot .wide{width:100%;border-radius:8px;min-height:40px;font-size:16px}
 @media(max-width:360px){dialog.profile{--inset:12px}.profile .identity{font-size:16px}.profile .identity,.profile .identity>span,.profile .marks{gap:4px}}
 dialog:has(.roster){padding-bottom:env(safe-area-inset-bottom)}
+.context{display:flex;align-items:center;gap:16px;padding:10px 16px;border-bottom:var(--line)}
+.context button{border-radius:8px}
+.context .orderLink{display:block;text-align:left;padding:0;flex:1;font-weight:400}
+.orderLink .code,.orderLink .sales{font-size:14px;line-height:20px;margin:3px 0 0}
+.orderLink .cardTop{gap:4px;flex-wrap:nowrap}
+.orderLink svg{flex:none}
+.rosterLink{display:flex;flex-direction:column;gap:5px;align-items:center;background:#edf5fd;color:#205c92;font-size:14px;min-height:64px;padding:8px 12px;white-space:nowrap}
+.rosterLink svg{width:22px;height:22px}
+.rosterLink:hover,.rosterLink:active{background:#dcecfb}
+@media(max-width:360px){.context{gap:10px;padding:10px 12px}.rosterLink{padding:6px 8px;font-size:13px}.orderLink .code,.orderLink .sales{font-size:13px}}
+dialog:has(.orderBody){--inset:20px;padding:0;max-height:96dvh}
+dialog:has(.orderBody) .sheetTitle{border:0;min-height:50px}
+dialog:has(.orderBody) h2{font-weight:400}
+.orderBody{padding:20px;overflow-y:auto;overscroll-behavior:contain;font-size:16px;line-height:24px}
+.orderBody h3{font-size:18px;line-height:22px;margin:0}
+.orderSection{margin-top:12px;padding-top:12px;border-top:var(--line)}
+.orderSection>div:first-child{margin-bottom:8px;color:var(--text-secondary)}
+.orderField{display:flex;gap:12px;margin-top:4px;overflow-wrap:anywhere}
+.orderField span{flex:none;color:var(--text-secondary)}
+.orderField .phone{color:#157bb5;text-decoration:underline}
 </style></head><body><main></main><dialog aria-labelledby="sheetTitle"></dialog><script>const rosterIcons={"Male1":"data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJpY29uIGxpYnJhcnkvbWFsZSI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMS42NjY3IDExLjY2NjdDMTEuNjY2NyAxMC43ODI2IDExLjMxNTIgOS45MzUwMiAxMC42OTAxIDkuMzA5OUMxMC4wNjUgOC42ODQ3NyA5LjIxNzM5IDguMzMzMzMgOC4zMzMzMyA4LjMzMzMzQzcuNDQ5MjggOC4zMzMzMyA2LjYwMTY4IDguNjg0NzcgNS45NzY1NiA5LjMwOTlDNS4zNTE0NCA5LjkzNTAyIDUgMTAuNzgyNiA1IDExLjY2NjdDNSAxMi41NTA3IDUuMzUxNDQgMTMuMzk4MyA1Ljk3NjU2IDE0LjAyMzRDNi42MDE2OCAxNC42NDg2IDcuNDQ5MjggMTUgOC4zMzMzMyAxNUM5LjIxNzM5IDE1IDEwLjA2NSAxNC42NDg2IDEwLjY5MDEgMTQuMDIzNEMxMS4zMTUyIDEzLjM5ODMgMTEuNjY2NyAxMi41NTA3IDExLjY2NjcgMTEuNjY2N1pNMTYuNjY2NyA4LjMzMzMzQzE2LjY2NjcgOC43OTM1NyAxNi4yOTM2IDkuMTY2NjcgMTUuODMzMyA5LjE2NjY3QzE1LjM3MzEgOS4xNjY2NyAxNSA4Ljc5MzU3IDE1IDguMzMzMzNWNi4xNzgzOUwxMi40MDcyIDguNzcwMzRDMTMuMDA0OSA5LjYxMTAzIDEzLjMzMzMgMTAuNjIxNSAxMy4zMzMzIDExLjY2NjdDMTMuMzMzMyAxMi45OTI3IDEyLjgwNjIgMTQuMjY0MSAxMS44Njg1IDE1LjIwMThDMTAuOTMwOCAxNi4xMzk1IDkuNjU5NDIgMTYuNjY2NyA4LjMzMzMzIDE2LjY2NjdDNy4wMDcyNSAxNi42NjY3IDUuNzM1ODYgMTYuMTM5NSA0Ljc5ODE4IDE1LjIwMThDMy44NjA1IDE0LjI2NDEgMy4zMzMzMyAxMi45OTI3IDMuMzMzMzMgMTEuNjY2N0MzLjMzMzMzIDEwLjM0MDYgMy44NjA1IDkuMDY5MTkgNC43OTgxOCA4LjEzMTUxQzUuNzM1ODYgNy4xOTM4MyA3LjAwNzI1IDYuNjY2NjcgOC4zMzMzMyA2LjY2NjY3QzkuMzc4MDcgNi42NjY2NyAxMC4zODgzIDYuOTk0NjkgMTEuMjI4OCA3LjU5MTk2TDEzLjgyMTYgNUgxMS42NjY3QzExLjIwNjQgNSAxMC44MzMzIDQuNjI2OSAxMC44MzMzIDQuMTY2NjdDMTAuODMzMyAzLjcwNjQzIDExLjIwNjQgMy4zMzMzMyAxMS42NjY3IDMuMzMzMzNIMTUuODMzM0MxNi4wNTQzIDMuMzMzMzMgMTYuMjY2MiAzLjQyMTIgMTYuNDIyNSAzLjU3NzQ3QzE2LjU3ODggMy43MzM3NSAxNi42NjY3IDMuOTQ1NjUgMTYuNjY2NyA0LjE2NjY3VjguMzMzMzNaIiBmaWxsPSIjM0VBNUQ5Ii8+CjwvZz4KPC9zdmc+Cg==","Female1":"data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJpY29uIGxpYnJhcnkvZmVtYWxlIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTEzLjMzMzMgNy41QzEzLjMzMzMgNi42MTU5NCAxMi45ODE5IDUuNzY4MzUgMTIuMzU2OCA1LjE0MzIzQzExLjczMTYgNC41MTgxMSAxMC44ODQxIDQuMTY2NjcgMTAgNC4xNjY2N0M5LjExNTk0IDQuMTY2NjcgOC4yNjgzNSA0LjUxODExIDcuNjQzMjMgNS4xNDMyM0M3LjAxODExIDUuNzY4MzUgNi42NjY2NyA2LjYxNTk0IDYuNjY2NjcgNy41QzYuNjY2NjcgOC4zODQwNSA3LjAxODExIDkuMjMxNjUgNy42NDMyMyA5Ljg1Njc3QzguMjY4MzUgMTAuNDgxOSA5LjExNTk0IDEwLjgzMzMgMTAgMTAuODMzM0MxMC44ODQxIDEwLjgzMzMgMTEuNzMxNiAxMC40ODE5IDEyLjM1NjggOS44NTY3N0MxMi45ODE5IDkuMjMxNjUgMTMuMzMzMyA4LjM4NDA1IDEzLjMzMzMgNy41Wk0xNSA3LjVDMTUgOC44MjYwOCAxNC40NzI4IDEwLjA5NzUgMTMuNTM1MiAxMS4wMzUyQzEyLjc5NjMgMTEuNzc0IDExLjg1MDEgMTIuMjU2NSAxMC44MzMzIDEyLjQyODRWMTQuMTY2N0gxMi41QzEyLjk2MDIgMTQuMTY2NyAxMy4zMzMzIDE0LjUzOTggMTMuMzMzMyAxNUMxMy4zMzMzIDE1LjQ2MDIgMTIuOTYwMiAxNS44MzMzIDEyLjUgMTUuODMzM0gxMC44MzMzVjE3LjVDMTAuODMzMyAxNy45NjAyIDEwLjQ2MDIgMTguMzMzMyAxMCAxOC4zMzMzQzkuNTM5NzYgMTguMzMzMyA5LjE2NjY3IDE3Ljk2MDIgOS4xNjY2NyAxNy41VjE1LjgzMzNINy41QzcuMDM5NzYgMTUuODMzMyA2LjY2NjY3IDE1LjQ2MDIgNi42NjY2NyAxNUM2LjY2NjY3IDE0LjUzOTggNy4wMzk3NiAxNC4xNjY3IDcuNSAxNC4xNjY3SDkuMTY2NjdWMTIuNDI4NEM4LjE0OTg1IDEyLjI1NjUgNy4yMDM2OSAxMS43NzQgNi40NjQ4NCAxMS4wMzUyQzUuNTI3MTYgMTAuMDk3NSA1IDguODI2MDggNSA3LjVDNSA2LjE3MzkyIDUuNTI3MTYgNC45MDI1MyA2LjQ2NDg0IDMuOTY0ODRDNy40MDI1MyAzLjAyNzE2IDguNjczOTIgMi41IDEwIDIuNUMxMS4zMjYxIDIuNSAxMi41OTc1IDMuMDI3MTYgMTMuNTM1MiAzLjk2NDg0QzE0LjQ3MjggNC45MDI1MyAxNSA2LjE3MzkyIDE1IDcuNVoiIGZpbGw9IiNGMDM3NDIiLz4KPC9nPgo8L3N2Zz4K","Close":"data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJpY29uIGxpYnJhcnkvY2xvc2UiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNNC40NDExNCAzLjMzMzQyTDMuNDM0NzUgNC4zNDc1TDguOTkzNjUgOS45NDg4OEwzLjMzMzMzIDE1LjY1MjNMNC4zMzk3MiAxNi42NjY0TDEwIDEwLjk2M0wxNS42NjAzIDE2LjY2NjdMMTYuNjY2NyAxNS42NTI2TDExLjAwNjQgOS45NDg4OEwxNi41NjU0IDQuMzQ3NDFMMTUuNTU5IDMuMzMzMzNMMTAgOC45MzQ4TDQuNDQxMTQgMy4zMzM0MloiIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBmaWxsPSIjNDA0NjQ0Ii8+CjwvZz4KPC9zdmc+Cg==","Star":"data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJpY29uIGxpYnJhcnkvc3RhciI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMC41NTE5IDE1LjUyMDJDMTAuMjE3MyAxNS4yOTg3IDkuNzgyNzEgMTUuMjk4NyA5LjQ0ODA5IDE1LjUyMDJMNi4zNTIyOSAxNy41NjkxQzUuNTgwOTkgMTguMDc5NiA0LjU4OTYgMTcuMzU5MyA0LjgzNjc0IDE2LjQ2OEw1LjgyODcyIDEyLjg5MDZDNS45MzU5NCAxMi41MDM5IDUuODAxNjQgMTIuMDkwNiA1LjQ4NzYyIDExLjg0MDhMMi41ODIzMyA5LjUyOTYzQzEuODU4NSA4Ljk1MzgyIDIuMjM3MTcgNy43ODgzOCAzLjE2MTIyIDcuNzQ4TDYuODcwMSA3LjU4NTk0QzcuMjcwOTggNy41Njg0MiA3LjYyMjU2IDcuMzEyOTggNy43NjMxIDYuOTM3MTNMOS4wNjMzNCAzLjQ1OTg2QzkuMzg3MjkgMi41OTM1MSAxMC42MTI3IDIuNTkzNTEgMTAuOTM2NyAzLjQ1OTg2TDEyLjIzNjkgNi45MzcxM0MxMi4zNzc0IDcuMzEyOTggMTIuNzI5IDcuNTY4NDIgMTMuMTI5OSA3LjU4NTk0TDE2LjgzODggNy43NDhDMTcuNzYyOCA3Ljc4ODM4IDE4LjE0MTUgOC45NTM4MiAxNy40MTc3IDkuNTI5NjNMMTQuNTEyNCAxMS44NDA4QzE0LjE5ODQgMTIuMDkwNiAxNC4wNjQxIDEyLjUwMzkgMTQuMTcxMyAxMi44OTA2TDE1LjE2MzMgMTYuNDY4QzE1LjQxMDQgMTcuMzU5MyAxNC40MTkgMTguMDc5NiAxMy42NDc3IDE3LjU2OTFMMTAuNTUxOSAxNS41MjAyWiIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiNGRjcyMzgiLz4KPC9nPgo8L3N2Zz4K","Star1":"data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJpY29uIGxpYnJhcnkvc3RhciI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMC41NTE5IDE1LjUyMDJDMTAuMjE3MyAxNS4yOTg3IDkuNzgyNzEgMTUuMjk4NyA5LjQ0ODA5IDE1LjUyMDJMNi4zNTIyOSAxNy41NjkxQzUuNTgwOTkgMTguMDc5NiA0LjU4OTYgMTcuMzU5MyA0LjgzNjc0IDE2LjQ2OEw1LjgyODcyIDEyLjg5MDZDNS45MzU5NCAxMi41MDM5IDUuODAxNjQgMTIuMDkwNiA1LjQ4NzYyIDExLjg0MDhMMi41ODIzNCA5LjUyOTYzQzEuODU4NSA4Ljk1MzgyIDIuMjM3MTcgNy43ODgzOCAzLjE2MTIyIDcuNzQ4TDYuODcwMSA3LjU4NTk0QzcuMjcwOTggNy41Njg0MiA3LjYyMjU3IDcuMzEyOTggNy43NjMxIDYuOTM3MTNMOS4wNjMzNCAzLjQ1OTg2QzkuMzg3MjkgMi41OTM1MSAxMC42MTI3IDIuNTkzNTEgMTAuOTM2NyAzLjQ1OTg2TDEyLjIzNjkgNi45MzcxM0MxMi4zNzc0IDcuMzEyOTggMTIuNzI5IDcuNTY4NDIgMTMuMTI5OSA3LjU4NTk0TDE2LjgzODggNy43NDhDMTcuNzYyOCA3Ljc4ODM4IDE4LjE0MTUgOC45NTM4MiAxNy40MTc3IDkuNTI5NjNMMTQuNTEyNCAxMS44NDA4QzE0LjE5ODQgMTIuMDkwNiAxNC4wNjQxIDEyLjUwMzkgMTQuMTcxMyAxMi44OTA2TDE1LjE2MzMgMTYuNDY4QzE1LjQxMDQgMTcuMzU5MyAxNC40MTkgMTguMDc5NiAxMy42NDc3IDE3LjU2OTFMMTAuNTUxOSAxNS41MjAyWiIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiNGMDM3NDIiLz4KPC9nPgo8L3N2Zz4K","../lead-im-ds/profile-icons/activeStar1":"data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJpY29uIGxpYnJhcnkvc3RhciI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMC41NTE5IDE1LjUyMDJDMTAuMjE3MyAxNS4yOTg3IDkuNzgyNzEgMTUuMjk4NyA5LjQ0ODA5IDE1LjUyMDJMNi4zNTIyOSAxNy41NjkxQzUuNTgwOTkgMTguMDc5NiA0LjU4OTYgMTcuMzU5MyA0LjgzNjc0IDE2LjQ2OEw1LjgyODcyIDEyLjg5MDZDNS45MzU5NCAxMi41MDM5IDUuODAxNjQgMTIuMDkwNiA1LjQ4NzYyIDExLjg0MDhMMi41ODIzNCA5LjUyOTYzQzEuODU4NSA4Ljk1MzgyIDIuMjM3MTcgNy43ODgzOCAzLjE2MTIyIDcuNzQ4TDYuODcwMSA3LjU4NTk0QzcuMjcwOTggNy41Njg0MiA3LjYyMjU3IDcuMzEyOTggNy43NjMxIDYuOTM3MTNMOS4wNjMzNCAzLjQ1OTg2QzkuMzg3MjkgMi41OTM1MSAxMC42MTI3IDIuNTkzNTEgMTAuOTM2NyAzLjQ1OTg2TDEyLjIzNjkgNi45MzcxM0MxMi4zNzc0IDcuMzEyOTggMTIuNzI5IDcuNTY4NDIgMTMuMTI5OSA3LjU4NTk0TDE2LjgzODggNy43NDhDMTcuNzYyOCA3Ljc4ODM4IDE4LjE0MTUgOC45NTM4MiAxNy40MTc3IDkuNTI5NjNMMTQuNTEyNCAxMS44NDA4QzE0LjE5ODQgMTIuMDkwNiAxNC4wNjQxIDEyLjUwMzkgMTQuMTcxMyAxMi44OTA2TDE1LjE2MzMgMTYuNDY4QzE1LjQxMDQgMTcuMzU5MyAxNC40MTkgMTguMDc5NiAxMy42NDc3IDE3LjU2OTFMMTAuNTUxOSAxNS41MjAyWiIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IndoaXRlIi8+CjwvZz4KPC9zdmc+Cg=="};const headerAssets={"back":"data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiB2aWV3Qm94PSIwIDAgMjggMjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJpY29uIGxpYnJhcnkvYXJyb3dfbGVmdF9pY29uIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTE4LjY2NjcgMjAuNjQwN0wxNy4wOTEgMjIuMjE2OEw5LjY1OTg0IDE0Ljc4ODFDOS4yMjQ1IDE0LjM1MjkgOS4yMjQ1IDEzLjY0NzEgOS42NTk4NCAxMy4yMTE5TDE3LjA5MSA1Ljc4MzE2TDE4LjY2NjcgNy4zNTkzTDEyLjAyMzggMTRMMTguNjY2NyAyMC42NDA3WiIgZmlsbD0id2hpdGUiLz4KPC9nPgo8L3N2Zz4K","online":"data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiB2aWV3Qm94PSIwIDAgMjggMjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJpY29uIGxpYnJhcnkvb25saW5lIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTE0IDIuMzMzMzNDMTYuMTY1OSAyLjMzMzMzIDE4LjI0MzcgMy4xOTMyMyAxOS43NzUyIDQuNzI0NzdDMjEuMzA2OCA2LjI1NjMyIDIyLjE2NjcgOC4zMzQwNyAyMi4xNjY3IDEwLjVDMjIuMTY2NyAxMi42NjU5IDIxLjMwNjggMTQuNzQzNyAxOS43NzUyIDE2LjI3NTJDMTguNTIxNCAxNy41MjkgMTYuOTAxMiAxOC4zMzA4IDE1LjE2NjcgMTguNTgxMlYyMC4wMzczQzE1LjY1MzggMjAuMjA5NyAxNi4xMDIzIDIwLjQ4NjQgMTYuNDc0NiAyMC44NTg3QzE2Ljg0NjkgMjEuMjMxIDE3LjEyMjUgMjEuNjc5NyAxNy4yOTQ5IDIyLjE2NjdIMjQuNUMyNS4xNDQzIDIyLjE2NjcgMjUuNjY2NyAyMi42ODkgMjUuNjY2NyAyMy4zMzMzQzI1LjY2NjcgMjMuOTc3NyAyNS4xNDQzIDI0LjUgMjQuNSAyNC41SDE3LjI5NDlDMTcuMTIyNSAyNC45ODcgMTYuODQ2OSAyNS40MzU3IDE2LjQ3NDYgMjUuODA3OUMxNS44MTgyIDI2LjQ2NDMgMTQuOTI4MyAyNi44MzMzIDE0IDI2LjgzMzNDMTMuMDcxNyAyNi44MzMzIDEyLjE4MTggMjYuNDY0MyAxMS41MjU0IDI1LjgwNzlDMTEuMTUzMSAyNS40MzU3IDEwLjg3NzUgMjQuOTg3IDEwLjcwNTEgMjQuNUgzLjVDMi44NTU2NyAyNC41IDIuMzMzMzMgMjMuOTc3NyAyLjMzMzMzIDIzLjMzMzNDMi4zMzMzMyAyMi42ODkgMi44NTU2NyAyMi4xNjY3IDMuNSAyMi4xNjY3SDEwLjcwNTFDMTAuODc3NSAyMS42Nzk3IDExLjE1MzEgMjEuMjMxIDExLjUyNTQgMjAuODU4N0MxMS44OTc3IDIwLjQ4NjQgMTIuMzQ2MiAyMC4yMDk3IDEyLjgzMzMgMjAuMDM3M1YxOC41ODEyQzExLjA5ODggMTguMzMwOCA5LjQ3ODU3IDE3LjUyOSA4LjIyNDc3IDE2LjI3NTJDNi42OTMyMyAxNC43NDM3IDUuODMzMzMgMTIuNjY1OSA1LjgzMzMzIDEwLjVDNS44MzMzMyA4LjMzNDA2IDYuNjkzMjMgNi4yNTYzMiA4LjIyNDc3IDQuNzI0NzdDOS43NTYzMiAzLjE5MzIzIDExLjgzNDEgMi4zMzMzMyAxNCAyLjMzMzMzWk0xNCAyMi4xNjY3QzEzLjY5MDYgMjIuMTY2NyAxMy4zOTM5IDIyLjI4OTcgMTMuMTc1MSAyMi41MDg1QzEyLjk1NjMgMjIuNzI3MyAxMi44MzMzIDIzLjAyMzkgMTIuODMzMyAyMy4zMzMzQzEyLjgzMzMgMjMuNjQyNyAxMi45NTYzIDIzLjkzOTQgMTMuMTc1MSAyNC4xNTgyQzEzLjM5MzkgMjQuMzc3IDEzLjY5MDYgMjQuNSAxNCAyNC41QzE0LjMwOTQgMjQuNSAxNC42MDYxIDI0LjM3NyAxNC44MjQ5IDI0LjE1ODJDMTUuMDQzNyAyMy45Mzk0IDE1LjE2NjcgMjMuNjQyNyAxNS4xNjY3IDIzLjMzMzNDMTUuMTY2NyAyMy4wMjM5IDE1LjA0MzcgMjIuNzI3MyAxNC44MjQ5IDIyLjUwODVDMTQuNjA2MSAyMi4yODk3IDE0LjMwOTQgMjIuMTY2NyAxNCAyMi4xNjY3Wk0xMi44NTczIDExLjY2NjdDMTIuOTE2NiAxMy4xNjQzIDEzLjA5MiAxNC4yOTMgMTMuMzU3NCAxNS4wODkyQzEzLjU3MTcgMTUuNzMxOCAxMy44MDQ1IDE2LjA1MzQgMTQgMTYuMjE2QzE0LjE5NTUgMTYuMDUzNCAxNC40MjgzIDE1LjczMTggMTQuNjQyNiAxNS4wODkyQzE0LjkwOCAxNC4yOTMgMTUuMDgzNCAxMy4xNjQzIDE1LjE0MjcgMTEuNjY2N0gxMi44NTczWk04LjI4NTE2IDExLjY2NjdDOC41MTIyNSAxMi43NzkgOS4wNjA5IDEzLjgwOTYgOS44NzU2NSAxNC42MjQzQzEwLjIzMTYgMTQuOTgwMiAxMC42Mjg4IDE1LjI4NDkgMTEuMDU2IDE1LjUzNDdDMTAuNzQ4OCAxNC40ODY0IDEwLjU3NzkgMTMuMTg4MSAxMC41MjI4IDExLjY2NjdIOC4yODUxNlpNMTcuNDc3MiAxMS42NjY3QzE3LjQyMjEgMTMuMTg4MyAxNy4yNTAxIDE0LjQ4NjMgMTYuOTQyOSAxNS41MzQ3QzE3LjM3MDQgMTUuMjg0OCAxNy43NjgyIDE0Ljk4MDUgMTguMTI0MyAxNC42MjQzQzE4LjkzOTEgMTMuODA5NiAxOS40ODc4IDEyLjc3OSAxOS43MTQ4IDExLjY2NjdIMTcuNDc3MlpNMTEuMDU2IDUuNDY0MTlDMTAuNjI4NiA1LjcxNDAyIDEwLjIzMTcgNi4wMTk2MSA5Ljg3NTY1IDYuMzc1NjVDOS4wNjA5IDcuMTkwNCA4LjUxMjI1IDguMjIxMDMgOC4yODUxNiA5LjMzMzMzSDEwLjUyMjhDMTAuNTc3OSA3LjgxMTM1IDEwLjc0ODYgNi41MTI2NCAxMS4wNTYgNS40NjQxOVpNMTQgNC43ODI4OEMxMy44MDQ0IDQuOTQ1MjkgMTMuNTcxOSA1LjI2NzU4IDEzLjM1NzQgNS45MTA4MUMxMy4wOTIgNi43MDcwMSAxMi45MTY2IDcuODM1NzIgMTIuODU3MyA5LjMzMzMzSDE1LjE0MjdDMTUuMDgzNCA3LjgzNTcyIDE0LjkwOCA2LjcwNzAxIDE0LjY0MjYgNS45MTA4MUMxNC40MjgxIDUuMjY3NTggMTQuMTk1NiA0Ljk0NTI5IDE0IDQuNzgyODhaTTE2Ljk0MjkgNS40NjQxOUMxNy4yNTAzIDYuNTEyNjkgMTcuNDIyMSA3LjgxMTIgMTcuNDc3MiA5LjMzMzMzSDE5LjcxNDhDMTkuNDg3OCA4LjIyMTAzIDE4LjkzOTEgNy4xOTA0IDE4LjEyNDMgNi4zNzU2NUMxNy43NjgxIDYuMDE5MzggMTcuMzcwNiA1LjcxNDExIDE2Ljk0MjkgNS40NjQxOVoiIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBmaWxsPSIjRjAzNzQyIi8+CjwvZz4KPC9zdmc+Cg=="}
 const qTours=[
  {label:'主團',code:'主26JH811JXG-T',orders:[
@@ -1354,7 +1369,7 @@ const rosters={
  '4-796122':['徐佩玲|HSU/PEI LING|女|1976/03/19','宋世偉|SUNG/SHIH WEI|男|1975/06/03']
 }
 const root=document.querySelector('main'),sheet=document.querySelector('dialog')
-const paths={down:'M6 9l6 6 6-6',next:'M9 6l6 6-6 6',check:'M4 13l5 5L20 6',x:'M6 6l12 12M6 18L18 6'}
+const paths={users:'M15 20v-2a6 5 0 0 0-12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M17 4q6 4 0 7 M18 14q4 1 4 6',down:'M6 9l6 6 6-6',next:'M9 6l6 6-6 6',check:'M4 13l5 5L20 6',x:'M6 6l12 12M6 18L18 6'}
 const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
 const button=(action,body,cls='',label='')=>'<button data-a="'+action+'" class="'+cls+'" '+(label?'aria-label="'+label+'"':'')+'>'+body+'</button>'
 const orders=qTours.flatMap((t,g)=>t.orders.map(([id,notes])=>{
@@ -1368,7 +1383,8 @@ const orders=qTours.flatMap((t,g)=>t.orders.map(([id,notes])=>{
 const label=g=>g<0?'全部團別':qTours[g].label
 const code=g=>g<0?'共 '+qTours.length+' 團':qTours[g].code.slice(1)
 const tag=g=>g<0?'<b>'+label(g)+'</b>':'<span class="tourTag '+(g?'':'primary')+'">'+label(g).replace('團','')+'</span>'
-const orderTitle=o=>'No.202'+o.id+'｜'+rosters[o.id].length+'人'
+const orderNumber=o=>'No.202'+o.id
+const orderTitle=o=>orderNumber(o)+'｜'+rosters[o.id].length+'人'
 const heading=(o,show=true,title=orderTitle(o))=>'<div class="orderName">'+(show?tag(o.g):'')+'<b>'+title+'</b></div>'
 const sales=o=>'<div class="sales">業務　'+o.last.sales+'</div>'
 const filterButton=g=>button('filter',tag(g)+'<span>'+code(g)+'</span>'+icon('down'),'filterBar')
@@ -1386,7 +1402,10 @@ function detail(o){
   const author=continued?'':'<small>'+m.author+'</small>'
   return divider+'<div class="msg'+(continued?' continued':'')+'" role="group" aria-label="'+m.author+'"><div>'+author+'<div class="bubble">'+m.body+'</div></div><time>'+m.time+'</time></div>'
  }).join('')
- return button('roster','<div class="cardTop">'+heading(o,true,'訂單 '+o.id)+'<span class="code">'+code(o.g)+'</span></div>'+sales(o)+'<span class="rosterLink">旅客名單 '+rosters[o.id].length+' 人'+icon('next')+'</span>','context')+'<article class="messages" aria-label="歷史留言">'+messages+'</article>'
+ const summary='<div class="cardTop">'+heading(o,true,orderNumber(o))+icon('next')+'</div><div class="code">'+code(o.g)+'</div>'+sales(o)
+ const orderButton=button('orderDetails',summary,'orderLink','查看訂單詳情 '+orderNumber(o))
+ const peopleButton=button('roster',icon('users')+'<span>旅客名單 '+rosters[o.id].length+' 人</span>','rosterLink')
+ return '<div class="context">'+orderButton+peopleButton+'</div>'+'<article class="messages" aria-label="歷史留言">'+messages+'</article>'
 }
 function render(){
  if(sheet.open)sheet.close()
@@ -1417,12 +1436,13 @@ document.addEventListener('click',e=>{
  if(!b)return
  const [a,value]=b.dataset.a.split('/')
  switch(a){
+  case 'orderDetails':openOrderDetails(orders.find(o=>o.key===history.state.key));break
   case 'roster':openRoster(orders.find(o=>o.key===history.state.key));break
   case 'person':openPerson(+value);break
   case 'dismiss':profile.close();break
   case 'follow':toggleStar();break
   case 'saveMemo':saveMemo();break
-  case 'close':sheet.close();break
+  case 'confirmOrder':case 'close':sheet.close();break
   case 'network':case 'filter':openSheet(a==='filter');break
   case 'select':
    sheet.close()
@@ -1519,6 +1539,26 @@ function openPerson(i){
 }
 sheet.addEventListener('close',()=>{if(profile.open)profile.close()})
 profile.addEventListener('click',e=>{if(e.target===profile&&e.clientY<profile.getBoundingClientRect().top)profile.close()})
+
+function openOrderDetails(o){
+ const contact=rosters[o.id][0].split('|')[0]
+ const [channel,agent]=o.last.sales.split('　')
+ const suffix=o.id.slice(-4)
+ const tel=v=>'<b class="phone">'+v+'</b>'
+ const line=(key,value)=>'<div class="orderField"><span>'+key+'</span><div>'+value+'</div></div>'
+ const agentId=String(100+[...new Set(orders.map(item=>item.last.sales))].indexOf(o.last.sales))
+ const office=tel('02-xxxx-2600 #'+agentId)
+ const sections=[
+  ['同行公司',o.g===5?'青楓旅行社（示範）':'—',''],
+  ['訂單聯絡人',contact,line('手機',tel('09xx-xxx-'+suffix.slice(-3)))+line('市話',tel('02-xxxx-'+suffix))+line('公司','—')+line('信箱','guest'+suffix.slice(-3)+'@example.com')],
+  ['業務員',agent+'（'+channel+'）',line('手機',tel('09xx-xxx-'+agentId))+line('公司',office)+line('信箱','sales'+agentId+'@example.com')]
+ ]
+ sheet.innerHTML='<div class="sheetTitle">'+closeBtn('close')+'<h2 id="sheetTitle">訂單詳細資料</h2></div>'+
+ '<div class="orderBody"><h3>'+orderNumber(o)+'｜'+rosters[o.id].length+' 位旅客</h3>'+
+ sections.map(([label,name,values])=>'<div class="orderSection"><div>'+label+'</div><b>'+name+'</b>'+values+'</div>').join('')+
+ '</div><div class="profileFoot">'+button('confirmOrder','確認','wide')+'</div>'
+ sheet.showModal()
+}
 </script></body></html>
 <!--Google Inc.
 
