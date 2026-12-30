@@ -1246,8 +1246,8 @@ dialog::backdrop{background:var(--overlay-scrim)}
 .sheetTitle h2{font-size:var(--P16)}
 .choices{overflow:auto;overscroll-behavior:contain}
 .choices button{width:100%;border-radius:0;min-height:56px;justify-content:flex-start;gap:12px;padding:0 20px;font-size:16px}
-.choices button b{min-width:66px;text-align:left;font-weight:400}
-.choices button span{color:var(--text-secondary);font-size:14px;font-weight:400}
+.choiceTag{width:66px;display:flex;align-items:center}.choiceTag b{font-weight:400}
+.choiceCode{color:var(--text-secondary);font-size:14px;font-weight:400}
 .choices button[aria-pressed=true]{background:var(--brand-tint-10);color:var(--text-brand)}
 .choices svg{margin-left:auto;color:var(--icon-brand);width:20px}
 .choices p{padding:20px}
@@ -1422,7 +1422,7 @@ function render(){
 function openSheet(filter){
  const choices=[-1,...qTours.keys()].map(g=>{
   const isCurrent=history.state.group===g
-  return '<button data-a="select/'+g+'" aria-pressed="'+isCurrent+'"><b>'+label(g)+'</b><span>'+code(g)+'</span>'+(isCurrent?icon('check'):'')+'</button>'
+  return '<button data-a="select/'+g+'" aria-pressed="'+isCurrent+'"><span class="choiceTag">'+tag(g)+'</span><span class="choiceCode">'+code(g)+'</span>'+(isCurrent?icon('check'):'')+'</button>'
  }).join('')
  const status=navigator.onLine?'裝置目前在線上。':'裝置目前離線。'
  sheet.innerHTML='<div class="sheetTitle">'+button('close',icon('x'),'','關閉')+'<h2 id="sheetTitle">'+(filter?'選擇團別':'網路狀態')+'</h2></div><div class="choices">'+(filter?choices:'<p>'+status+'此原型的姓名、訂單及留言均為示範資料。</p>')+'</div>'
