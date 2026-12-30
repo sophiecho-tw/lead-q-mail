@@ -1304,7 +1304,7 @@ const orders=qTours.flatMap((t,g)=>t.orders.map(([id,notes])=>{
 })).sort((a,b)=>b.stamp.localeCompare(a.stamp))
 const label=g=>g<0?'全部團別':qTours[g].label
 const code=g=>g<0?'共 '+qTours.length+' 團':qTours[g].code.slice(1)
-const heading=(o,show=true)=>'<div class="orderName">'+(show?'<span class="tourTag '+(o.g?'':'primary')+'">'+label(o.g)+'</span>':'')+'<b>訂單 '+o.id+'</b></div>'
+const heading=(o,show=true)=>'<div class="orderName">'+(show?'<span class="tourTag '+(o.g?'':'primary')+'">'+label(o.g).replace('團','')+'</span>':'')+'<b>訂單 '+o.id+'</b></div>'
 const sales=o=>'<div class="sales">業務　'+o.last.sales+'</div>'
 const filterButton=g=>button('filter',icon('filter')+'<b>'+label(g)+'</b><span>'+code(g)+'</span>'+icon('down'),'filterBar')
 function row(o,g){
